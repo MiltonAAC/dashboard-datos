@@ -1,0 +1,8 @@
+[
+    { "id": 1, "mes": "Enero", "ventas": 14500, "prediccion": 14000, "precision": 96.5, "valido": true },
+    { "id": 2, "mes": "Febrero", "ventas": 16200, "prediccion": 15800, "precision": 97.5, "valido": true },
+    { "id": 3, "mes": "Marzo", "ventas": 15100, "prediccion": 15500, "precision": 97.4, "valido": true },
+    { "id": 4, "mes": "Abril", "ventas": 18900, "prediccion": 18200, "precision": 96.3, "valido": true },
+    { "id": 5, "mes": "Mayo", "ventas": 21400, "prediccion": 20900, "precision": 97.7, "valido": true },
+    { "id": 6, "mes": "Junio (Prueba)", "ventas": 0, "prediccion": 0, "precision": 0, "valido": false }
+]
