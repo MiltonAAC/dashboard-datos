@@ -1,74 +1,127 @@
-.contenedor-principal {
-    max-width: 1000px;
-    margin: 2rem auto;
-    padding: 0 1.5rem;
-}
-
-.grid-metricas {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.25rem;
-    margin-bottom: 2rem;
-}
-
-.tarjeta-metrica {
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 1.25rem;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-}
-
-.tarjeta-titulo {
-    margin: 0 0 0.5rem 0;
-    font-size: 0.9rem;
-    color: #64748b;
-    font-weight: 600;
-}
-
-.tarjeta-valor {
+* {
+    box-sizing: border-box;
     margin: 0;
-    font-size: 1.6rem;
-    color: #0f172a;
-    font-weight: 700;
+    padding: 0;
 }
 
-.tabla-contenedor {
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 1.5rem;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-    overflow-x: auto;
-}
-
-.tabla-contenedor h2 {
-    margin-top: 0;
-    font-size: 1.15rem;
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f1f5f9;
     color: #1e293b;
 }
 
-.tabla-datos {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
+/* Estructura principal del Dashboard con CSS Grid */
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
 }
 
-.tabla-datos th,
-.tabla-datos td {
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid #e2e8f0;
+/* Barra lateral izquierda */
+.dashboard-sidebar {
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
 }
 
-.tabla-datos th {
-    background-color: #f8fafc;
-    color: #475569;
+.sidebar-titulo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #38bdf8;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 14px;
+}
+
+/* Área principal derecha */
+.dashboard-main {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Fila superior: Tarjetas de métricas en cuadrícula fluida */
+.grid-metricas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+/* Fila central: Contenedor del gráfico */
+.seccion-grafica {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+/* Fila inferior: Contenedor de la tabla */
+.seccion-tabla {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    overflow-x: auto;
+}
+
+/* Estilos de los controles dentro de PanelFiltros */
+.panel-filtros {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.campo-filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo-filtro label {
     font-size: 0.85rem;
-    text-transform: uppercase;
+    color: #cbd5e1;
+    font-weight: 600;
 }
 
-.mensaje-carga {
-    text-align: center;
-    color: #475569;
-    margin-top: 3rem;
+.campo-filtro select,
+.campo-filtro input {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    background-color: #1e293b;
+    color: #f8fafc;
+    font-size: 0.95rem;
+}
+
+.btn-reiniciar {
+    padding: 10px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.btn-reiniciar:hover {
+    background-color: #1d4ed8;
+}
+
+/* Responsividad para pantallas móviles y tablets */
+@media (max-width: 768px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-sidebar {
+        padding: 18px;
+    }
+
+    .dashboard-main {
+        padding: 16px;
+    }
 }
